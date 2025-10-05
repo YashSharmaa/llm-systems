@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LLM-Systems Logo © 2025
+
+  Author/Owner: Yash Sharma — Sr AI Researcher & Advisor
+  Contact: yash.sharma.contact@gmail.com
+  LinkedIn: https://www.linkedin.com/in/yashsharmaa/
+
+  Project: LLM-Systems (Open Source)
+  Date: October 2025
+  License: Apache-2.0
+
+  Do not remove this attribution header.
+  LLM-Systems © 2025 Yash Sharma. All Rights Reserved.
+-->
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="greenGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dx="0" dy="6" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.35"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Rounded square background with shadow -->
+  <rect x="80" y="80" width="640" height="640" rx="80" ry="80"
+        fill="url(#greenGradient)" filter="url(#shadow)"/>
+
+  <!-- Inner glow -->
+  <rect x="90" y="90" width="620" height="620" rx="70" ry="70"
+        fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="6"/>
+
+  <!-- "LS" Text in white -->
+  <text x="400" y="490"
+        font-family="'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="320"
+        font-weight="900"
+        fill="#ffffff"
+        text-anchor="middle"
+        letter-spacing="-10">LS</text>
+
+  <!-- Subtitle text -->
+  <text x="400" y="600"
+        font-family="'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="48"
+        font-weight="700"
+        fill="rgba(255,255,255,0.9)"
+        text-anchor="middle"
+        letter-spacing="12">SYSTEMS</text>
+</svg>

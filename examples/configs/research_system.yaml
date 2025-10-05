@@ -1,0 +1,57 @@
+name: research_system
+description: Multi-agent research and report generation system
+
+llm_providers:
+  default:
+    type: openai
+    model: gpt-4
+    # API key is read from OPENAI_API_KEY environment variable
+
+tools:
+  web_search:
+    type: WebSearch
+    params: {}
+
+  calculator:
+    type: Calculator
+
+agents:
+  - name: Researcher
+    type: worker
+    role: information researcher who finds relevant data and facts
+    llm: default
+    tools: [web_search]
+    system_prompt: |
+      You are an expert researcher. Your job is to find accurate, relevant information
+      using web search. Always cite your sources and verify facts.
+
+  - name: Analyst
+    type: worker
+    role: data analyst who processes and interprets information
+    llm: default
+    tools: [calculator]
+    system_prompt: |
+      You are a data analyst. Analyze information provided and extract key insights.
+      Use calculations when needed to support your analysis.
+
+  - name: Writer
+    type: worker
+    role: professional writer who creates clear, engaging content
+    llm: default
+    system_prompt: |
+      You are a professional writer. Create clear, well-structured content that
+      synthesizes research and analysis into coherent narratives.
+
+  - name: ResearchCoordinator
+    type: coordinator
+    llm: default
+    children: [Researcher, Analyst, Writer]
+    system_prompt: |
+      You are a research team coordinator. Break down research tasks effectively:
+      1. Have the Researcher gather relevant information
+      2. Have the Analyst analyze and interpret the data
+      3. Have the Writer create the final report
+
+      Synthesize their outputs into comprehensive, well-researched reports.
+
+top_agent: ResearchCoordinator
